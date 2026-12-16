@@ -3,7 +3,7 @@
 
 # Minimal: https://github.com/jupyter/docker-stacks/tree/d400e383cc1d/minimal-notebook/Dockerfile
 # Base: https://github.com/jupyter/docker-stacks/tree/d400e383cc1d/base-notebook/Dockerfile
-FROM quay.io/jupyter/datascience-notebook:47423b6d549e as miniconda
+FROM quay.io/jupyter/datascience-notebook:ubuntu-24.04 as miniconda
 USER root
 RUN conda config --set channel_priority strict && \
     mamba install --quiet --yes  -c conda-forge \
@@ -18,7 +18,7 @@ RUN pip uninstall -y 'jupyter-pluto-proxy'
 RUN mamba create -n minimal -y && bash -c 'source activate minimal && conda install -y ipykernel && ipython kernel install --name=minimal --display-name="Python 3 (minimal conda)" && conda clean --all -f -y && conda deactivate'
 USER notebook
 
-FROM quay.io/jupyter/datascience-notebook:47423b6d549e
+FROM quay.io/jupyter/datascience-notebook:ubuntu-24.04
 
 LABEL maintainer="contact@sigma2.no"
 USER root

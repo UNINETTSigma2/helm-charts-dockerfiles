@@ -6,7 +6,7 @@
 
 
 
-FROM quay.io/jupyter/base-notebook:47423b6d549e as miniconda
+FROM quay.io/jupyter/base-notebook:ubuntu-24.04 as miniconda
 USER root
 RUN conda config --set channel_priority strict && \
     mamba install --quiet --yes -c conda-forge \
@@ -16,7 +16,7 @@ RUN conda config --set channel_priority strict && \
     mamba clean --all -f -y
 USER notebook
 
-FROM quay.io/jupyter/base-notebook:47423b6d549e
+FROM quay.io/jupyter/base-notebook:ubuntu-24.04
 
 LABEL maintainer="contact@sigma2.no"
 USER root

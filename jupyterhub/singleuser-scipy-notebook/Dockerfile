@@ -3,7 +3,7 @@
 
 # Minimal: https://github.com/jupyter/docker-stacks/tree/d400e383cc1d/minimal-notebook/Dockerfile
 # Base: https://github.com/jupyter/docker-stacks/tree/d400e383cc1d/base-notebook/Dockerfile
-FROM quay.io/jupyter/scipy-notebook:47423b6d549e as miniconda
+FROM quay.io/jupyter/scipy-notebook:ubuntu-24.04 as miniconda
 USER root
 RUN conda config --set channel_priority strict && \
     mamba install --quiet --yes  -c conda-forge \
@@ -16,7 +16,7 @@ RUN conda config --set channel_priority strict && \
 
 USER notebook
 
-FROM quay.io/jupyter/scipy-notebook:47423b6d549e
+FROM quay.io/jupyter/scipy-notebook:ubuntu-24.04
 
 LABEL maintainer="contact@sigma2.no"
 USER root

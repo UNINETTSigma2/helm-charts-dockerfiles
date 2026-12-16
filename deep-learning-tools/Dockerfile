@@ -1,4 +1,4 @@
-FROM  sigma2as/jupyter-spark:20251111-84a4300
+FROM  sigma2as/jupyter-spark:20261216-2fba4d0
 LABEL maintainer="contact@sigma2.no"
 
 USER root
