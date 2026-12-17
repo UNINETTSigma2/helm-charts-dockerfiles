@@ -92,13 +92,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     rm -rf /var/lib/apt/lists/*
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    cuda-toolkit=12.8.1-1 \
-        nvidia-gds=12.8.1-1 \
-        cuda-drivers-570="${CUDA_DRIVER_VERSION}" \
-        libglu1-mesa-dev="${LIBGLU1_MESA_DEV_VERSION}" \
-        freeglut3-dev="${FREEGLUT3_DEV_VERSION}" \
-        mesa-common-dev="${MESA_COMMON_DEV_VERSION}" \
-        libfreeimage-dev="${LIBFREEIMAGE_DEV_VERSION}" \
     build-essential \
            cuda-cudart-12-8=${NV_CUDA_CUDART_VERSION} \
            "${NV_CUDA_COMPAT_PACKAGE}" \
